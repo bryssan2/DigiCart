@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" role="img" aria-labelledby="title desc">
+  <title id="title">Portrait illustré de démonstration</title>
+  <desc id="desc">Illustration abstraite d'une personne sur un fond rose et bleu.</desc>
+  <rect width="360" height="450" fill="#F5F0E6"/>
+  <path d="M0 316 98 264l78 49 83-77 101 59v155H0Z" fill="#3155D9"/>
+  <circle cx="266" cy="93" r="52" fill="#E8B923"/>
+  <path d="M57 450c7-100 49-157 123-157s117 58 123 157" fill="#F43F8C" stroke="#171717" stroke-width="8"/>
+  <path d="M122 203c-6-64 17-107 65-107 53 0 78 46 66 111l-12 58c-10 34-34 51-61 51-28 0-51-20-61-53Z" fill="#8B513D" stroke="#171717" stroke-width="7"/>
+  <path d="M112 172c-4-77 25-116 78-116 57 0 86 43 70 111-15-24-36-35-58-40-18 25-47 41-90 45Z" fill="#171717"/>
+  <path d="M148 204h8m46 0h8" stroke="#171717" stroke-width="7" stroke-linecap="round"/>
+  <path d="M164 243c13 11 27 11 40 0" fill="none" stroke="#171717" stroke-width="6" stroke-linecap="round"/>
+  <path d="m44 113 17 20 24-3-15 19 5 24-21-12-22 11 6-24-15-19 25 4Z" fill="#FF6B35" stroke="#171717" stroke-width="4"/>
+  <path d="m301 282 12 14 17-2-10 14 4 17-15-9-15 8 5-17-11-13 18 2Z" fill="#B7D93D" stroke="#171717" stroke-width="4"/>
+</svg>

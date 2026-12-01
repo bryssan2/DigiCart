@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#F5F0E6" />
+    <title>Une carte t’attend — DigiCart</title>
+    <link rel="stylesheet" href="../styles/recipient.css" />
+    <link rel="stylesheet" href="../styles/cake-reveal.css" />
+    <link rel="stylesheet" href="../styles/magical-card-reveal.css" />
+    <link rel="stylesheet" href="../styles/doodle-love.css" />
+  </head>
+  <body>
+    <p class="recipient-load-status" data-recipient-status role="status" aria-live="polite">La carte s’ouvre…</p>
+    <main class="recipient-page" data-recipient-root hidden>
+      <header class="recipient-topbar">
+        <a class="brand-mark" href="../index.html" aria-label="DigiCart, accueil">
+          <span>DigiCart</span>
+        </a>
+        <span class="test-label">Expérience de test</span>
+      </header>
+
+      <nav class="fixture-nav" aria-label="Jeux de test">
+        <span>Tester :</span>
+        <a data-fixture-link="photo">Avec photo</a>
+        <a data-fixture-link="no-photo">Sans photo</a>
+        <a data-fixture-link="long-message">Message long</a>
+      </nav>
+      <nav class="reveal-nav" aria-label="Mode de révélation">
+        <span>Révélation :</span>
+        <a data-reveal-link="gift">Gift Box</a>
+        <a data-reveal-link="cake">Birthday Cake</a>
+        <a data-reveal-link="magical-card">Magical Card</a>
+      </nav>
+      <p class="parameter-warning" data-parameter-warning role="status" hidden></p>
+
+      <section class="recipient-intro" data-intro>
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Une surprise pour toi</p>
+        <h1><span data-sender-intro>Yao</span> t’a envoyé une carte.</h1>
+        <p class="intro-subtitle">Elle est prête quand tu l’es.</p>
+        <button class="open-invitation" type="button" data-open-invitation>
+          Ouvrir ma carte <span aria-hidden="true">↗</span>
+        </button>
+        <p class="micro-note">Un petit geste, puis elle est à toi.</p>
+      </section>
+
+      <section class="gift-stage" data-gift-stage aria-label="Surprise à découvrir" hidden>
+        <p class="gift-prompt" data-gift-prompt>Tire le ruban pour découvrir ta carte</p>
+        <div class="gift-scene" data-gift-scene data-state="tied">
+          <div class="gift-glow" aria-hidden="true"></div>
+          <div class="confetti-field" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="gift-card-shadow" aria-hidden="true"></div>
+          <div class="gift-box">
+            <svg class="gift-lid" viewBox="0 0 360 112" role="presentation">
+              <path class="lid-top" d="M22 30 180 4l158 26-158 30Z" />
+              <path class="lid-front" d="m22 30 158 30v45L22 77Z" />
+              <path class="lid-side" d="m180 60 158-30v47l-158 28Z" />
+              <path class="lid-ribbon" d="m164 7 32-5 12 104-31-6Z" />
+              <path class="lid-bow" d="M178 8C130-28 100 8 147 24c12 4 25-2 34-8 9 10 23 19 36 11 42-25 4-47-29-12" />
+            </svg>
+            <div class="gift-body">
+              <div class="gift-body-side"></div>
+              <div class="gift-body-front">
+                <span class="gift-ribbon-wide"></span>
+                <span class="gift-ribbon-cross"></span>
+                <span class="gift-dot dot-a"></span>
+                <span class="gift-dot dot-b"></span>
+                <span class="gift-dot dot-c"></span>
+                <span class="gift-dot dot-d"></span>
+                <span class="gift-dot dot-e"></span>
+                <span class="gift-dot dot-f"></span>
+                <span class="gift-dot dot-g"></span>
+                <span class="gift-dot dot-h"></span>
+              </div>
+            </div>
+            <button class="gift-ribbon-pull" type="button" data-pull-ribbon aria-label="Tirer le ruban pour ouvrir le cadeau">
+              <span class="ribbon-knot"></span>
+              <span class="ribbon-tail ribbon-tail-left"></span>
+              <span class="ribbon-tail ribbon-tail-right"></span>
+            </button>
+          </div>
+          <p class="gift-direction" aria-hidden="true">TIRE ICI <span>↗</span></p>
+        </div>
+        <div class="cake-scene" data-cake-scene data-state="lit" hidden>
+          <p class="cake-prompt" data-cake-prompt>Fais un vœu, puis souffle les bougies</p>
+          <div class="cake-stage" aria-label="Gâteau d’anniversaire avec trois bougies allumées">
+            <div class="cake-glow" aria-hidden="true"></div>
+            <svg class="birthday-cake" viewBox="0 -35 360 305" role="img" aria-labelledby="cake-title cake-desc">
+              <title id="cake-title">Gâteau d’anniversaire</title>
+              <desc id="cake-desc">Gâteau à trois étages avec trois bougies allumées et décorations.</desc>
+              <ellipse cx="180" cy="236" rx="145" ry="19" class="cake-shadow" />
+              <path class="cake-plate" d="M37 222c0-10 64-18 143-18s143 8 143 18v12c0 11-64 20-143 20S37 245 37 234Z" />
+              <ellipse class="cake-plate-top" cx="180" cy="222" rx="143" ry="19" />
+              <path class="cake-bottom" d="M67 169h226v49c0 14-50 26-113 26S67 232 67 218Z" />
+              <path class="cake-bottom-icing" d="M67 178c18-14 28 11 47 0s28 10 47 0 28 10 47 0 28 10 47 0 29 10 38 0v20c-12 13-27-8-41 2s-27-8-43 2-28-8-45 2-27-8-43 2-36-5-54 4Z" />
+              <path class="cake-middle" d="M84 113h192v57c0 12-43 22-96 22s-96-10-96-22Z" />
+              <path class="cake-middle-icing" d="M84 122c17-12 26 9 42 0s27 9 43 0 27 9 43 0 26 9 42 0 16 8 25 0v18c-10 10-19-7-31 1s-23-8-36 1-24-7-37 1-24-7-37 1-33-4-54 2Z" />
+              <path class="cake-top" d="M104 71h152v41c0 11-34 20-76 20s-76-9-76-20Z" />
+              <path class="cake-top-icing" d="M104 80c13-11 21 8 34 0s22 8 35 0 22 8 35 0 22 8 35 0 10 7 13 0v16c-9 10-15-6-25 1s-19-6-29 1-19-6-29 1-20-6-30 1-24-3-39 2Z" />
+              <circle class="cake-berry" cx="147" cy="103" r="6" />
+              <circle class="cake-berry" cx="184" cy="108" r="6" />
+              <circle class="cake-berry" cx="220" cy="102" r="6" />
+              <path class="candle candle-one" d="M130 75V27h20v48" />
+              <path class="candle candle-two" d="M170 67V15h20v52" />
+              <path class="candle candle-three" d="M210 75V27h20v48" />
+              <path class="candle-stripe" d="m130 39 20-8m-20 23 20-8m20-20 20-8m-20 23 20-8m20 21 20-8m-20 23 20-8" />
+              <g class="cake-flames">
+                <path class="flame flame-one" d="M140 25c-16-18 6-25 7-39 12 13 20 24 8 38-5 5-11 5-15 1Z" />
+                <path class="flame flame-two" d="M180 13c-16-18 6-25 7-39 12 13 20 24 8 38-5 5-11 5-15 1Z" />
+                <path class="flame flame-three" d="M220 25c-16-18 6-25 7-39 12 13 20 24 8 38-5 5-11 5-15 1Z" />
+              </g>
+            </svg>
+            <div class="cake-smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="cake-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="cake-controls">
+            <button class="blow-button" type="button" data-blow-button>Souffler les bougies</button>
+            <button class="mic-button" type="button" data-mic-button>Essayer avec le micro (facultatif)</button>
+            <p class="mic-status" data-mic-status aria-live="polite">Le micro n’est pas activé. Tu peux aussi toucher le bouton.</p>
+          </div>
+        </div>
+        <section class="magical-scene" data-magical-scene data-model="pop-party" data-state="closed" data-motion="on" aria-label="Révélation Magical Card" hidden>
+          <p class="magical-prompt" data-magical-prompt>Touche la carte pour la déplier</p>
+          <div class="magical-stage">
+            <button class="magical-cover" type="button" data-magical-open aria-expanded="false" aria-controls="magical-card-content" aria-label="Ouvrir la carte">
+              <span class="magical-cover-tape" aria-hidden="true"></span>
+              <span class="magical-cover-stamp" aria-hidden="true">UNE<br />PENSÉE</span>
+              <span class="magical-cover-mark" aria-hidden="true">01</span>
+              <span class="magical-cover-title">Pour <strong data-magical-cover-recipient>Awa</strong></span>
+              <span class="magical-cover-hint">touche pour découvrir <span aria-hidden="true">↗</span></span>
+            </button>
+            <article class="magical-card" id="magical-card-content" data-magical-card aria-labelledby="magical-card-title" aria-hidden="true" hidden>
+              <span class="magical-panel magical-panel-top" aria-hidden="true"></span>
+              <span class="magical-panel magical-panel-right" aria-hidden="true"></span>
+              <span class="magical-panel magical-panel-bottom" aria-hidden="true"></span>
+              <span class="magical-panel magical-panel-left" aria-hidden="true"></span>
+              <span class="magical-sticker" aria-hidden="true">À toi<br />de briller</span>
+              <span class="magazine-micro magazine-micro-top" aria-hidden="true">LE NUMÉRO QUI TE RESSEMBLE · N° 01</span>
+              <span class="magazine-edition-band" aria-hidden="true">ÉDITION SPÉCIALE <b>·</b> N° 01</span>
+              <span class="magazine-coverline magazine-coverline-one" aria-hidden="true">À LA UNE : TOI</span>
+              <span class="magazine-coverline magazine-coverline-two" aria-hidden="true">UNE JOURNÉE À TON IMAGE</span>
+              <div class="memory-book-art" aria-hidden="true">
+                <span class="memory-book-tape">GARDÉ POUR TOI</span>
+                <span class="memory-book-postmark"><b>UN JOUR</b><i>À NOUS</i><small>01 · 06</small></span>
+                <span class="memory-book-filmstrip"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="memory-book-note">un souvenir<br />à garder</span>
+                <span class="memory-book-fallback">SOUVENIR<br /><b>à garder</b></span>
+              </div>
+              <div class="doodle-love-art" data-doodle-layer data-doodle-variant="magical" aria-hidden="true">
+                <span class="doodle-love-tape">un petit mot pour toi</span>
+              </div>
+              <svg class="retro-cassette" viewBox="0 0 360 228" aria-hidden="true">
+                <path class="cassette-body" d="M28 18 332 18 346 36 346 190 326 210 34 210 14 190 14 38Z" />
+                <path class="cassette-label" d="M40 34H320V128H40Z" />
+                <text x="180" y="75" class="cassette-handwriting" text-anchor="middle">Une face pour toi</text>
+                <path class="cassette-window" d="M70 144H290L310 190H50Z" />
+                <g class="cassette-reel" transform="translate(120 165)">
+                  <circle r="18" class="cassette-reel-ring" /><circle r="6" class="cassette-reel-hub" /><path d="M0-15V-6" class="cassette-reel-spoke" />
+                </g>
+                <g class="cassette-reel" transform="translate(240 165)">
+                  <circle r="18" class="cassette-reel-ring" /><circle r="6" class="cassette-reel-hub" /><path d="M0-15V-6" class="cassette-reel-spoke" />
+                </g>
+                <circle cx="34" cy="36" r="4" class="cassette-screw" />
+                <circle cx="326" cy="36" r="4" class="cassette-screw" />
+                <circle cx="34" cy="190" r="4" class="cassette-screw" />
+                <circle cx="326" cy="190" r="4" class="cassette-screw" />
+              </svg>
+              <span class="retro-label-tape" aria-hidden="true">Face A · pour toi</span>
+              <div class="magical-copy">
+                <p class="magical-model-label" data-magical-model></p>
+                <h2 id="magical-card-title">Joyeux anniversaire, <span data-magical-recipient>Awa</span> !</h2>
+                <div class="magical-message-row">
+                  <img class="magical-photo" data-magical-photo alt="" hidden />
+                  <p class="magical-message" data-magical-message></p>
+                </div>
+                <p class="magical-signoff">Avec affection, <strong data-magical-sender>Yao</strong></p>
+              </div>
+            </article>
+          </div>
+          <div class="magical-actions">
+            <button class="text-action" type="button" data-magical-replay hidden>Revoir l’animation</button>
+            <button class="download-link" type="button" data-download-card disabled title="Le téléchargement sera disponible après confirmation du paiement">
+              Télécharger la carte <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </section>
+        <div class="reveal-controls">
+          <button class="text-action" type="button" data-skip-reveal>Passer l’animation</button>
+          <label class="sound-toggle">
+            <input type="checkbox" data-sound-toggle />
+            <span class="sound-switch" aria-hidden="true"></span>
+            <span data-sound-label>Activer le son</span>
+          </label>
+          <span class="sound-note">Le son est facultatif.</span>
+        </div>
+      </section>
+
+      <section class="revealed-card" data-card aria-labelledby="card-title" aria-live="polite">
+        <p class="reveal-recipient" data-reveal-recipient>Pour toi, Awa.</p>
+        <div class="card-collage" data-card-art data-model="pop-party">
+          <span class="card-stamp">ÉDITION<br />SPÉCIALE</span>
+          <span class="card-tape" aria-hidden="true">Fait avec le cœur</span>
+          <span class="magazine-micro magazine-micro-top" aria-hidden="true">LE NUMÉRO QUI TE RESSEMBLE · N° 01</span>
+          <span class="magazine-edition-band" aria-hidden="true">ÉDITION SPÉCIALE <b>·</b> N° 01</span>
+          <span class="magazine-coverline magazine-coverline-one" aria-hidden="true">À LA UNE : TOI</span>
+          <span class="magazine-coverline magazine-coverline-two" aria-hidden="true">UNE JOURNÉE À TON IMAGE</span>
+          <div class="memory-book-art" aria-hidden="true">
+            <span class="memory-book-tape">GARDÉ POUR TOI</span>
+            <span class="memory-book-postmark"><b>UN JOUR</b><i>À NOUS</i><small>01 · 06</small></span>
+            <span class="memory-book-filmstrip"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="memory-book-note">un souvenir<br />à garder</span>
+            <span class="memory-book-fallback">SOUVENIR<br /><b>à garder</b></span>
+          </div>
+          <div class="doodle-love-art" data-doodle-layer data-doodle-variant="recipient" aria-hidden="true">
+            <span class="doodle-love-tape">un petit mot pour toi</span>
+          </div>
+          <div class="card-photo-wrap" data-photo-wrap>
+            <img class="card-photo" data-photo src="../assets/demo-portrait.svg" alt="Illustration décorative pour la carte" />
+          </div>
+          <svg class="retro-cassette" viewBox="0 0 360 228" role="img" aria-labelledby="cassette-title cassette-desc">
+            <title id="cassette-title">Cassette illustrée</title>
+            <desc id="cassette-desc">Une cassette dessinée avec une étiquette manuscrite et deux bobines.</desc>
+            <path class="cassette-body" d="M28 18 332 18 346 36 346 190 326 210 34 210 14 190 14 38Z" />
+            <path class="cassette-label" d="M40 34H320V128H40Z" />
+            <text x="180" y="75" class="cassette-handwriting" text-anchor="middle">Une face pour toi</text>
+            <path class="cassette-window" d="M70 144H290L310 190H50Z" />
+            <g class="cassette-reel" transform="translate(120 165)">
+              <circle r="18" class="cassette-reel-ring" /><circle r="6" class="cassette-reel-hub" /><path d="M0-15V-6" class="cassette-reel-spoke" />
+            </g>
+            <g class="cassette-reel" transform="translate(240 165)">
+              <circle r="18" class="cassette-reel-ring" /><circle r="6" class="cassette-reel-hub" /><path d="M0-15V-6" class="cassette-reel-spoke" />
+            </g>
+            <circle cx="34" cy="36" r="4" class="cassette-screw" />
+            <circle cx="326" cy="36" r="4" class="cassette-screw" />
+            <circle cx="34" cy="190" r="4" class="cassette-screw" />
+            <circle cx="326" cy="190" r="4" class="cassette-screw" />
+          </svg>
+          <span class="retro-label-tape" aria-hidden="true">Face A · pour toi</span>
+          <div class="card-copy">
+            <p class="card-overline" data-model-label>POP PARTY / 001</p>
+            <h2 id="card-title">Joyeux<br /><span>anniversaire</span></h2>
+            <p class="card-recipient" data-recipient-name>Awa</p>
+            <p class="card-message" data-message>
+              Que cette journée soit remplie de rires, de douceur et de tout ce qui te fait sourire.
+            </p>
+            <p class="card-signoff">Avec affection, <strong data-sender-name>Yao</strong></p>
+          </div>
+          <svg class="card-spark card-spark-one" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 4 38 24 59 19 43 33 53 54 33 44 18 60 19 39 3 33 23 26Z" />
+          </svg>
+          <svg class="card-spark card-spark-two" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 5 37 25 57 16 43 33 59 45 38 43 32 61 26 42 5 48 21 33 7 19 27 25Z" />
+          </svg>
+          <span class="card-bottom-note">UNE PENSÉE PREND FORME</span>
+        </div>
+        <div class="card-actions">
+          <button class="download-link" type="button" data-download-card disabled title="Le téléchargement sera disponible après confirmation du paiement">
+            Télécharger la carte <span aria-hidden="true">↓</span>
+          </button>
+          <button class="text-action replay-action" type="button" data-replay hidden>Revoir l’animation</button>
+        </div>
+      </section>
+
+      <p class="recipient-footnote">
+        Cette carte est disponible pendant 30 jours.
+        <span data-demo-note>Expérience de démonstration avec données fictives.</span>
+      </p>
+      <p class="sr-only" data-live-status aria-live="polite"></p>
+      <p class="sr-only" data-download-status role="status" aria-live="polite"></p>
+    </main>
+    <script src="../scripts/supabase-config.js"></script>
+    <script src="../scripts/supabase-client.js"></script>
+    <script src="../cards/data/birthday-models.js"></script>
+    <script src="../cards/data/doodle-slots.js"></script>
+    <script src="../cards/renderers/doodle-love.js"></script>
+    <script src="../cards/data/recipient-fixtures.js"></script>
+    <script src="../animations/typewriter.js"></script>
+    <script src="../animations/gift-reveal.js"></script>
+    <script src="../animations/cake-reveal.js"></script>
+    <script src="../animations/magical-card-reveal.js"></script>
+    <script src="../scripts/recipient.js"></script>
+  </body>
+</html>

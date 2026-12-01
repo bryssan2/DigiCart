@@ -1,0 +1,110 @@
+.doodle-love-art {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.doodle-love-art::before {
+  position: absolute;
+  top: 37%;
+  left: 36%;
+  width: 35%;
+  height: 24%;
+  background: var(--cobalt);
+  clip-path: polygon(49% 0, 60% 23%, 87% 8%, 79% 34%, 100% 45%, 76% 57%, 91% 87%, 62% 74%, 48% 100%, 38% 72%, 8% 87%, 22% 59%, 0 46%, 25% 35%, 12% 9%, 39% 23%);
+  content: "";
+  opacity: 0.9;
+  transform: rotate(-7deg);
+}
+
+.doodle-slot {
+  position: absolute;
+  z-index: 1;
+  width: 12%;
+  overflow: visible;
+  color: var(--ink);
+  transform: rotate(var(--doodle-tilt, 0deg));
+}
+
+.doodle-slot--01-star { top: 14%; left: 7%; --doodle-tilt: -7deg; }
+.doodle-slot--02-heart { top: 18%; right: 7%; width: 13%; --doodle-tilt: 8deg; }
+.doodle-slot--03-headphones { top: 45%; right: 5%; width: 18%; --doodle-tilt: -5deg; }
+.doodle-slot--04-arrow { top: 35%; left: 5%; width: 20%; --doodle-tilt: 3deg; }
+.doodle-slot--05-balloon { bottom: 8%; left: 8%; width: 12%; --doodle-tilt: -8deg; }
+.doodle-slot--06-cake { right: 12%; bottom: 7%; width: 14%; --doodle-tilt: 4deg; }
+.doodle-slot--07-spark { top: 7%; left: 42%; width: 11%; --doodle-tilt: 5deg; }
+.doodle-slot--08-confetti { right: 27%; bottom: 8%; width: 14%; --doodle-tilt: -3deg; }
+.doodle-slot--09-flower { top: 59%; left: 11%; width: 13%; --doodle-tilt: 6deg; }
+.doodle-slot--10-swoop { top: 68%; right: 14%; width: 18%; --doodle-tilt: -4deg; }
+.doodle-slot--11-star-small { top: 69%; left: 41%; width: 9%; --doodle-tilt: 9deg; }
+.doodle-slot--12-streamer { top: 8%; right: 20%; width: 12%; --doodle-tilt: -6deg; }
+
+.doodle-slot path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.doodle-slot--02-heart path,
+.doodle-slot--05-balloon path,
+.doodle-slot--06-cake path,
+.doodle-slot--08-confetti path {
+  stroke: var(--cobalt);
+}
+
+.doodle-slot--03-headphones path,
+.doodle-slot--04-arrow path,
+.doodle-slot--10-swoop path {
+  stroke: var(--ink);
+}
+
+.doodle-love-tape,
+.doodle-preview-tape {
+  position: absolute;
+  z-index: 2;
+  top: 6%;
+  left: 29%;
+  padding: 6px 12px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-hand-a);
+  font-size: clamp(0.65rem, 2vw, 0.9rem);
+  line-height: 1;
+  transform: rotate(-4deg);
+}
+
+.doodle-preview-message {
+  position: absolute;
+  z-index: 3;
+  top: 36%;
+  left: 22%;
+  width: 58%;
+  color: var(--ink);
+  font-family: var(--font-hand-a);
+  font-size: clamp(1.05rem, 3vw, 1.65rem);
+  line-height: 1.05;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+.revealed-card[data-reveal-stage="details"] .doodle-love-art .doodle-path,
+.magical-scene[data-state="opening"] .doodle-love-art .doodle-path {
+  animation: doodle-trace 680ms ease-out calc(var(--doodle-order) * 45ms) both;
+}
+
+@keyframes doodle-trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-love-art .doodle-path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

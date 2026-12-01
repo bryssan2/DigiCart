@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F43F8C" />
+    <meta
+      name="description"
+      content="Choisis une carte d’anniversaire et donne-lui ta touche personnelle." />
+    <title>Cartes d’anniversaire — DigiCart</title>
+    <link rel="stylesheet" href="../styles/birthday.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <header class="birthday-header">
+      <a class="brand" href="../index.html" aria-label="DigiCart, accueil">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>DigiCart</span>
+      </a>
+      <nav class="birthday-nav" aria-label="Navigation principale">
+        <a href="#models" aria-current="page">Anniversaire</a>
+        <a href="../index.html#how-it-works">Comment ça marche</a>
+        <a class="birthday-nav-cta" href="#models">Créer une carte <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="birthday-hero" id="top" aria-labelledby="birthday-title">
+        <div class="birthday-hero-copy">
+          <p class="birthday-kicker"><span aria-hidden="true"></span> Son anniversaire, une occasion de lui écrire</p>
+          <h1 id="birthday-title">Son anniversaire<br />approche <em>?</em></h1>
+          <p class="birthday-intro">
+            Une pensée pour son anniversaire ? Choisis une carte et trouve les mots qui lui feront plaisir.
+          </p>
+          <div class="birthday-contexts" aria-label="Pour qui ?">
+            <span>Pour ton ami·e</span>
+            <span>Pour quelqu’un de ta famille</span>
+            <span>Pour la personne qui compte</span>
+          </div>
+          <a class="birthday-button" href="#models">
+            Trouver sa carte <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="birthday-stack" aria-hidden="true">
+          <div class="stack-card stack-card-back">
+            <span class="stack-sun"></span>
+            <span class="stack-ribbon"></span>
+            <span class="stack-label">POUR TOI</span>
+          </div>
+          <div class="stack-card stack-card-middle">
+            <span class="stack-type">C’EST<br />TON JOUR</span>
+            <span class="stack-sticker">OH<br />OUI !</span>
+          </div>
+          <div class="stack-card stack-card-front">
+            <span class="stack-tape"></span>
+            <span class="stack-burst">!</span>
+            <span class="stack-title">JOYEUX<br />ANNIVERSAIRE</span>
+            <span class="stack-caption">une pensée prend forme</span>
+          </div>
+          <span class="stack-confetti confetti-one"></span>
+          <span class="stack-confetti confetti-two"></span>
+          <span class="stack-confetti confetti-three"></span>
+        </div>
+      </section>
+
+      <section class="birthday-gallery" id="models" aria-labelledby="models-title">
+        <header class="gallery-heading">
+          <div>
+            <p class="birthday-kicker"><span aria-hidden="true"></span> Donner une forme à ta pensée</p>
+            <h2 id="models-title">Laquelle lui ferait plaisir&nbsp;?</h2>
+          </div>
+          <p class="gallery-intro">
+            Parcours les modèles et choisis celui qui t’inspire pour lui écrire.
+          </p>
+        </header>
+        <div class="birthday-model-grid" data-birthday-models aria-label="Modèles de cartes d’anniversaire"></div>
+      </section>
+
+    </main>
+
+    <footer class="birthday-footer">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">D</span><span>DigiCart</span></a>
+      <p>Une pensée prend forme.</p>
+      <a href="#top">Retour en haut ↑</a>
+    </footer>
+    <script src="../cards/data/birthday-models.js"></script>
+    <script src="../cards/data/doodle-slots.js"></script>
+    <script src="../cards/renderers/doodle-love.js"></script>
+    <script src="../scripts/birthday.js"></script>
+  </body>
+</html>

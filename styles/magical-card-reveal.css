@@ -1,0 +1,917 @@
+.magical-scene {
+  --model-accent: var(--pink);
+  padding: 8px 0 16px;
+  text-align: center;
+}
+
+.magical-prompt {
+  margin: 8px 0 0;
+  color: var(--cobalt);
+  font-family: var(--font-hand-a);
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+}
+
+.magical-stage {
+  position: relative;
+  width: min(100%, 560px);
+  margin: 18px auto 0;
+  perspective: 1000px;
+}
+
+.magical-cover,
+.magical-card {
+  width: 100%;
+  min-height: 470px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  box-shadow: 9px 10px 0 var(--ink);
+}
+
+.magical-cover {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  background:
+    radial-gradient(circle, rgba(23, 23, 23, 0.18) 1px, transparent 1.6px) 0 0 / 9px 9px,
+    linear-gradient(135deg, var(--surface) 0 47%, var(--paper) 47% 100%);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 460ms var(--ease-out), transform 620ms var(--ease-spring);
+  touch-action: manipulation;
+}
+
+.magical-cover::before,
+.magical-cover::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.magical-cover::before {
+  inset: 12px;
+  border: 1px solid rgba(23, 23, 23, 0.34);
+}
+
+.magical-cover::after {
+  width: 170px;
+  height: 170px;
+  right: -44px;
+  bottom: -60px;
+  border: 18px solid var(--model-accent);
+  border-radius: 50%;
+  opacity: 0.56;
+}
+
+.magical-cover:focus-visible,
+.magical-actions button:focus-visible {
+  outline: 4px solid var(--cobalt);
+  outline-offset: 5px;
+}
+
+.magical-cover:active {
+  transform: translate(3px, 3px) rotate(0.5deg);
+  box-shadow: 6px 7px 0 var(--ink);
+}
+
+.magical-cover-tape {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 108px;
+  height: 24px;
+  border: 1px solid rgba(23, 23, 23, 0.25);
+  background: var(--yellow);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.magical-cover-stamp {
+  position: absolute;
+  top: 43px;
+  right: 32px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  background: var(--model-accent);
+  font-size: 0.7rem;
+  font-weight: 900;
+  line-height: 1.05;
+  transform: rotate(7deg);
+}
+
+.magical-cover-mark {
+  color: var(--model-accent);
+  font-family: var(--font-display-a);
+  font-size: clamp(4.5rem, 18vw, 8rem);
+  line-height: 0.8;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.magical-cover-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display-a);
+  font-size: clamp(2.4rem, 9vw, 4rem);
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.magical-cover-title strong {
+  display: block;
+  color: var(--model-accent);
+  -webkit-text-stroke: 1px var(--ink);
+}
+
+.magical-cover-hint {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-hand-a);
+  font-size: 1.05rem;
+}
+
+.magical-cover-hint span {
+  display: inline-block;
+  color: var(--cobalt);
+  font-size: 1.4rem;
+  transform: rotate(35deg);
+}
+
+.magical-scene[data-state="opening"] .magical-cover {
+  opacity: 0;
+  transform: translateY(-24px) rotateX(14deg) scale(0.86);
+  pointer-events: none;
+}
+
+.magical-card {
+  position: relative;
+  min-height: 470px;
+  padding: clamp(32px, 8vw, 58px);
+  background:
+    radial-gradient(circle at 88% 18%, var(--model-accent) 0 54px, transparent 55px),
+    radial-gradient(circle, rgba(23, 23, 23, 0.14) 1px, transparent 1.5px) 0 0 / 8px 8px,
+    linear-gradient(135deg, var(--surface) 0 55%, var(--paper) 55%);
+  text-align: left;
+  transform: rotate(-1deg) scale(0.97);
+}
+
+.magical-scene[data-state="closed"] .magical-card {
+  visibility: hidden;
+}
+
+.magical-card::before {
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(23, 23, 23, 0.3);
+  content: "";
+  pointer-events: none;
+}
+
+.magical-copy {
+  position: relative;
+  z-index: 2;
+  padding-top: 38px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 360ms var(--ease-out) 620ms, transform 420ms var(--ease-out) 620ms;
+}
+
+.magical-scene[data-state="opening"] .magical-card,
+.magical-scene[data-state="open"] .magical-card {
+  transform: rotate(0) scale(1);
+  transition: transform 540ms var(--ease-out) 220ms;
+}
+
+.magical-scene[data-state="opening"] .magical-copy,
+.magical-scene[data-state="open"] .magical-copy {
+  opacity: 1;
+  transform: none;
+}
+
+.magical-model-label {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 22px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.magical-copy h2 {
+  position: relative;
+  z-index: 2;
+  max-width: 13ch;
+  margin: 0;
+  font-family: var(--font-display-a);
+  font-size: clamp(2.5rem, 9vw, 4.7rem);
+  line-height: 0.93;
+  text-transform: uppercase;
+}
+
+.magical-copy h2 span {
+  color: var(--model-accent);
+  -webkit-text-stroke: 1px var(--ink);
+}
+
+.magical-message-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.magical-photo {
+  flex: 0 0 92px;
+  width: 92px;
+  height: 116px;
+  border: 7px solid var(--surface);
+  border-bottom-width: 20px;
+  background: var(--paper);
+  box-shadow: 3px 4px 0 var(--ink);
+  object-fit: cover;
+  transform: rotate(-4deg);
+}
+
+.magical-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 5px solid var(--model-accent);
+  background: var(--surface);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.magical-signoff {
+  position: relative;
+  z-index: 2;
+  margin: 20px 0 0;
+  font-family: var(--font-hand-a);
+  font-size: 1.1rem;
+}
+
+.magical-scene[data-model="type-explosion"] .magical-card {
+  background:
+    linear-gradient(122deg, transparent 0 57%, #3155d9 57% 74%, transparent 74%),
+    linear-gradient(0deg, #ff6b35 0 20%, transparent 20%),
+    var(--surface);
+  transform: rotate(0.5deg) scale(0.97);
+}
+
+.magical-scene[data-model="type-explosion"] .magical-copy h2 {
+  max-width: none;
+  font-size: clamp(2.25rem, 8vw, 4.2rem);
+}
+
+.magical-scene[data-model="type-explosion"] .magical-copy h2 span {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: -2px 0 0 -5px;
+  color: var(--model-accent);
+  font-size: clamp(4rem, 15vw, 7rem);
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  -webkit-text-stroke: 1.5px var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.magical-scene[data-model="type-explosion"] .magical-message {
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.magical-scene[data-model="type-explosion"] .magical-cover {
+  background:
+    linear-gradient(120deg, transparent 0 56%, #3155d9 56% 73%, transparent 73%),
+    linear-gradient(0deg, #ff6b35 0 20%, transparent 20%),
+    var(--surface);
+}
+
+.magical-scene[data-model="type-explosion"] .magical-cover-mark {
+  color: var(--pink);
+  font-size: clamp(5rem, 20vw, 9rem);
+}
+
+.magical-scene[data-model="birthday-magazine"] .magical-card {
+  border-width: 2px;
+  background:
+    linear-gradient(90deg, transparent 0 7%, rgba(23, 23, 23, 0.08) 7% 7.4%, transparent 7.4%),
+    #f5f0e6;
+  transform: rotate(0) scale(0.97);
+}
+
+.magical-scene[data-model="birthday-magazine"] .magical-card::after {
+  position: absolute;
+  z-index: 1;
+  top: 190px;
+  right: 7%;
+  width: 49%;
+  height: 54px;
+  background: rgba(49, 85, 217, 0.72);
+  content: "";
+  transform: rotate(-4deg);
+}
+
+.magical-scene[data-model="birthday-magazine"] .magical-model-label {
+  width: 100%;
+  padding-bottom: 5px;
+  border-bottom: 3px double var(--ink);
+  font-family: var(--font-display-a);
+  font-size: clamp(0.85rem, 2.8vw, 1.1rem);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.magical-scene[data-model="birthday-magazine"] .magazine-edition-band {
+  top: 114px;
+}
+
+.magical-scene[data-model="birthday-magazine"] .magical-copy h2 {
+  max-width: 82%;
+  margin-top: 40px;
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  line-height: 1;
+}
+
+.magical-scene[data-model="birthday-magazine"] .magical-copy h2 span {
+  display: inline-block;
+  margin: 8px 0 0 -5px;
+  color: var(--ink);
+  font-size: clamp(3.2rem, 11vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.magical-scene[data-model="birthday-magazine"] .magical-message-row {
+  display: block;
+  min-height: 215px;
+}
+
+.magical-scene[data-model="birthday-magazine"] .magical-photo {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  width: 43%;
+  height: 190px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  box-shadow: none;
+  filter: grayscale(1) contrast(1.05);
+  transform: none;
+}
+
+.magical-scene[data-model="birthday-magazine"] .magazine-coverline-two {
+  top: 390px;
+  right: 6%;
+  max-width: 34%;
+}
+
+.magical-scene[data-model="birthday-magazine"].without-photo .magical-card::after,
+.magical-scene[data-model="birthday-magazine"].without-photo .magical-sticker,
+.magical-scene[data-model="birthday-magazine"].without-photo .magazine-coverline {
+  display: none;
+}
+
+.magical-scene[data-model="birthday-magazine"].without-photo .magical-message-row {
+  min-height: 0;
+}
+
+.magical-scene[data-model="birthday-magazine"].without-photo .magical-message {
+  width: 100%;
+}
+
+.magical-scene[data-model="birthday-magazine"] .magical-message {
+  position: relative;
+  z-index: 2;
+  width: 55%;
+  margin-top: 20px;
+  border-left: 2px solid var(--ink);
+  background: var(--surface);
+  font-size: 0.82rem;
+}
+
+.magical-scene[data-model="birthday-magazine"] .magical-sticker {
+  top: 340px;
+  right: 6%;
+  z-index: 3;
+  width: 34%;
+  height: 46px;
+  border: 0;
+  border-radius: 0;
+  background: rgba(183, 217, 61, 0.86);
+  font-size: 0.68rem;
+  transform: rotate(3deg);
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-card {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 28px, rgba(23, 23, 23, 0.1) 28px 29px),
+    #e8e4da;
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-copy h2 {
+  margin-top: 155px;
+  font-family: var(--font-hand-a);
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  line-height: 1;
+}
+
+@media (min-width: 601px) {
+  .magical-scene[data-model="retro-mixtape"] .magical-copy h2 {
+    margin-top: 370px;
+  }
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-copy h2 span {
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-message {
+  border: 1px solid var(--ink);
+  background: var(--surface);
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-message-row {
+  display: block;
+  margin-top: 12px;
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-photo {
+  position: absolute;
+  z-index: 2;
+  top: -192px;
+  left: 0;
+  width: 24%;
+  height: 94px;
+  padding: 3px;
+  border: 1px solid var(--ink);
+  border-bottom-width: 12px;
+  box-shadow: 2px 3px 0 var(--ink);
+  transform: rotate(-4deg);
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-cassette {
+  top: 111px;
+  right: 5%;
+  width: 71%;
+}
+
+.magical-scene:not([data-model="birthday-magazine"]) .magazine-micro,
+.magical-scene:not([data-model="birthday-magazine"]) .magazine-edition-band,
+.magical-scene:not([data-model="birthday-magazine"]) .magazine-coverline,
+.magical-scene:not([data-model="retro-mixtape"]) .retro-cassette,
+.magical-scene:not([data-model="retro-mixtape"]) .retro-label-tape {
+  display: none;
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-cover {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 29px, rgba(23, 23, 23, 0.1) 29px 30px),
+    #e8e4da;
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-cover-mark {
+  color: var(--yellow);
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-cover-title {
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  font-family: var(--font-hand-a);
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  text-transform: none;
+}
+
+.magical-scene[data-model="retro-mixtape"] .magical-cover-title strong {
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-label-tape {
+  top: 113px;
+  left: 2%;
+  font-size: 0.65rem;
+}
+
+.magical-scene[data-model="retro-mixtape"] .cassette-handwriting {
+  font-size: 18px;
+}
+
+.magical-scene[data-model="retro-mixtape"][data-state="opening"] .cassette-reel {
+  animation: cassette-reel-spin 3.8s linear infinite;
+}
+
+.magical-scene[data-model="retro-mixtape"][data-state="opening"] .retro-cassette,
+.magical-scene[data-model="retro-mixtape"][data-state="opening"] .retro-label-tape,
+.magical-scene[data-model="retro-mixtape"][data-state="open"] .retro-cassette,
+.magical-scene[data-model="retro-mixtape"][data-state="open"] .retro-label-tape {
+  opacity: 1;
+}
+
+.magical-scene[data-model="birthday-magazine"][data-state="opening"] .magazine-micro,
+.magical-scene[data-model="birthday-magazine"][data-state="opening"] .magazine-edition-band,
+.magical-scene[data-model="birthday-magazine"][data-state="opening"] .magazine-coverline,
+.magical-scene[data-model="birthday-magazine"][data-state="open"] .magazine-micro,
+.magical-scene[data-model="birthday-magazine"][data-state="open"] .magazine-edition-band,
+.magical-scene[data-model="birthday-magazine"][data-state="open"] .magazine-coverline {
+  opacity: 1;
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-tracklist {
+  display: block;
+  white-space: normal;
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-track-rows {
+  display: grid;
+  gap: 5px;
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-track-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 7px;
+  opacity: 0.24;
+  transition: opacity 180ms ease;
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-track-row.is-visible {
+  opacity: 1;
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-track-number,
+.magical-scene[data-model="retro-mixtape"] .retro-track-duration {
+  font-size: 0.72rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-track-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-track-progress {
+  display: block;
+  height: 4px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: rgba(23, 23, 23, 0.2);
+}
+
+.magical-scene[data-model="retro-mixtape"] .retro-track-progress-value {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--ink);
+}
+
+.magical-sticker {
+  position: absolute;
+  z-index: 3;
+  top: 26px;
+  right: 30px;
+  display: grid;
+  width: 82px;
+  height: 82px;
+  place-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  font-family: var(--font-hand-a);
+  font-size: 0.72rem;
+  line-height: 1;
+  text-align: center;
+  opacity: 0;
+  transform: rotate(-25deg) scale(0.45);
+  transform-origin: center;
+}
+
+@keyframes cassette-reel-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.magical-scene[data-state="opening"] .magical-sticker,
+.magical-scene[data-state="open"] .magical-sticker {
+  animation: magical-sticker-settle 640ms var(--ease-spring) 850ms both;
+}
+
+.magical-panel {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  border: 2px solid var(--ink);
+  background-color: var(--paper);
+  opacity: 0;
+  transform: scale(0.2) rotate(0);
+  transform-origin: center;
+}
+
+.magical-panel-top,
+.magical-panel-bottom {
+  width: 28%;
+  height: 5%;
+  background-image: repeating-linear-gradient(135deg, transparent 0 9px, rgba(23, 23, 23, 0.11) 9px 11px);
+}
+
+.magical-panel-top { top: 1%; left: 7%; }
+.magical-panel-bottom { right: 7%; bottom: 1%; }
+
+.magical-panel-left,
+.magical-panel-right {
+  top: 32%;
+  width: 6%;
+  height: 36%;
+  background-image: radial-gradient(circle, var(--model-accent) 0 4px, transparent 4.5px);
+  background-size: 18px 18px;
+}
+
+.magical-panel-left { left: 2%; }
+.magical-panel-right { right: 2%; }
+
+.magical-scene[data-state="opening"] .magical-panel,
+.magical-scene[data-state="open"] .magical-panel {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+  transition: transform 520ms var(--ease-spring), opacity 180ms ease-out;
+}
+
+.magical-scene[data-state="opening"] .magical-panel-top,
+.magical-scene[data-state="open"] .magical-panel-top { transition-delay: 80ms; }
+.magical-scene[data-state="opening"] .magical-panel-left,
+.magical-scene[data-state="open"] .magical-panel-left { transition-delay: 240ms; }
+.magical-scene[data-state="opening"] .magical-panel-right,
+.magical-scene[data-state="open"] .magical-panel-right { transition-delay: 400ms; }
+.magical-scene[data-state="opening"] .magical-panel-bottom,
+.magical-scene[data-state="open"] .magical-panel-bottom { transition-delay: 560ms; }
+
+.magical-scene[data-motion="off"] .magical-card,
+.magical-scene[data-motion="off"] .magical-copy,
+.magical-scene[data-motion="off"] .magical-panel,
+.magical-scene[data-motion="off"] .magical-sticker {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+  transition: none !important;
+}
+
+.magical-scene[data-motion="off"] .magical-sticker {
+  transform: rotate(3deg);
+}
+
+.magical-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 24px;
+}
+
+.magical-actions .download-link {
+  cursor: not-allowed;
+}
+
+@keyframes magical-sticker-settle {
+  0% { opacity: 0; transform: rotate(-25deg) scale(0.45) translateY(12px); }
+  58% { opacity: 1; transform: rotate(9deg) scale(1.12) translateY(-5px); }
+  100% { opacity: 1; transform: rotate(3deg) scale(1) translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .magical-stage {
+    width: calc(100% - 8px);
+  }
+
+  .magical-cover,
+  .magical-card {
+    min-height: 450px;
+    box-shadow: 7px 8px 0 var(--ink);
+  }
+
+  .magical-card {
+    padding: 35px 25px;
+  }
+
+  .magical-copy {
+    padding-top: 38px;
+  }
+
+  .magical-sticker {
+    top: 24px;
+    right: 20px;
+    width: 68px;
+    height: 68px;
+    font-size: 0.62rem;
+  }
+
+  .magical-copy h2 {
+    max-width: 11ch;
+  }
+
+  .magical-message-row {
+    gap: 10px;
+  }
+
+  .magical-photo {
+    flex-basis: 76px;
+    width: 76px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 390px) {
+  .magical-card {
+    padding-inline: 21px;
+  }
+
+  .magical-copy h2 {
+    max-width: 9ch;
+  }
+
+  .magical-message-row {
+    display: block;
+  }
+
+  .magical-photo {
+    float: right;
+    margin: 4px 0 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magical-cover,
+  .magical-card,
+  .magical-copy,
+  .magical-panel,
+  .magical-sticker {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .magical-scene[data-model="retro-mixtape"] .cassette-reel {
+    animation: none !important;
+  }
+}
+
+.magical-scene[data-model="memory-book"] .magical-card {
+  min-height: 570px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 25px, rgba(23, 23, 23, 0.1) 25px 26px),
+    repeating-linear-gradient(90deg, transparent 0 25px, rgba(23, 23, 23, 0.07) 25px 26px),
+    #eee8d8;
+}
+
+.magical-scene[data-model="memory-book"] .magical-card::before {
+  inset: 44px 4% auto;
+  height: 245px;
+  border: 0;
+  background: #fffdf8;
+  clip-path: polygon(1% 3%, 31% 1%, 34% 3%, 63% 0, 98% 3%, 97% 97%, 66% 95%, 63% 98%, 33% 96%, 30% 99%, 2% 96%);
+  transform: rotate(-1deg);
+}
+
+.magical-scene[data-model="memory-book"] .memory-book-fallback {
+  top: 108px;
+}
+
+.magical-scene[data-model="memory-book"].without-photo .memory-book-fallback {
+  display: grid;
+}
+
+.magical-scene[data-model="memory-book"] .magical-photo {
+  position: absolute;
+  z-index: 3;
+  top: 105px;
+  right: 14%;
+  width: 48%;
+  height: 178px;
+  padding: 8px 8px 29px;
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 4px 5px 0 var(--ink);
+  object-fit: cover;
+  transform: rotate(4deg);
+}
+
+.magical-scene[data-model="memory-book"] .magical-copy {
+  padding-top: 280px;
+}
+
+.magical-scene[data-model="memory-book"] .magical-copy h2 {
+  max-width: 10ch;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  line-height: 0.9;
+}
+
+.magical-scene[data-model="memory-book"] .magical-message {
+  padding: 10px 12px;
+  border-left: 3px solid var(--cobalt);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 25px, rgba(23, 23, 23, 0.1) 25px 26px),
+    var(--surface);
+}
+
+.magical-scene[data-model="memory-book"] .magical-signoff {
+  font-family: var(--font-hand-a);
+}
+
+.magical-scene[data-model="doodle-love"] .magical-card {
+  min-height: 560px;
+  background:
+    linear-gradient(135deg, transparent 0 48%, rgba(49, 85, 217, 0.07) 48% 65%, transparent 65%),
+    #f5f0e6;
+}
+
+.magical-scene[data-model="doodle-love"] .doodle-love-art {
+  display: block;
+}
+
+.magical-scene[data-model="doodle-love"] .doodle-love-art::before {
+  top: 39%;
+  left: 28%;
+  width: 47%;
+  height: 25%;
+}
+
+.magical-scene[data-model="doodle-love"] .doodle-love-tape {
+  top: 5%;
+  left: 31%;
+}
+
+.magical-scene[data-model="doodle-love"] .magical-photo {
+  position: absolute;
+  z-index: 2;
+  top: 87px;
+  right: 13%;
+  width: 86px;
+  height: 105px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 3px 4px 0 var(--ink);
+  object-fit: cover;
+  transform: rotate(5deg);
+}
+
+.magical-scene[data-model="doodle-love"] .magical-copy {
+  padding-top: 165px;
+}
+
+.magical-scene[data-model="doodle-love"] .magical-copy h2 {
+  max-width: 10ch;
+  font-family: var(--font-hand-a);
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+  line-height: 0.98;
+  text-transform: none;
+}
+
+.magical-scene[data-model="doodle-love"] .magical-copy h2 span {
+  color: var(--cobalt);
+  -webkit-text-stroke: 0;
+}
+
+.magical-scene[data-model="doodle-love"] .magical-message {
+  padding: 12px 14px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--cobalt);
+}
+
+.magical-scene[data-model="doodle-love"] .magical-signoff {
+  font-family: var(--font-hand-a);
+}
+
+@media (max-width: 600px) {
+  .magical-scene[data-model="memory-book"] .magical-copy {
+    padding-top: 270px;
+  }
+
+  .magical-scene[data-model="memory-book"] .magical-photo,
+  .magical-scene[data-model="memory-book"] .memory-book-fallback {
+    top: 108px;
+    right: 13%;
+    width: 51%;
+    height: 164px;
+  }
+
+  .magical-scene[data-model="doodle-love"] .magical-copy {
+    padding-top: 145px;
+  }
+}

@@ -1,0 +1,7 @@
+project_id = "hoypzbwhgpoqutmxeopa"
+
+[functions.jeko-webhook]
+verify_jwt = false
+
+[functions.get-card]
+verify_jwt = false

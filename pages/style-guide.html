@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F5F0E6" />
+    <title>DigiCart - Laboratoire du design system</title>
+    <link rel="stylesheet" href="../styles/lab.css" />
+  </head>
+  <body>
+    <main class="lab-shell">
+      <header class="lab-header paper-texture">
+        <p class="lab-kicker">DigiCart / laboratoire</p>
+        <h1 class="lab-title">Une pensée <em>prend forme</em></h1>
+        <p class="lab-intro">
+          Fondation visuelle mobile-first pour tester les matières, la couleur,
+          les typographies et les composants avant les pages produit.
+        </p>
+      </header>
+
+      <section class="lab-section" aria-labelledby="tokens-title">
+        <div class="lab-section-header">
+          <h2 class="lab-section-title" id="tokens-title">Palette</h2>
+          <span class="lab-section-number">01 / base</span>
+        </div>
+        <div class="token-grid" aria-label="Jetons de couleur">
+          <div class="swatch swatch-paper">Papier <code>#F5F0E6</code></div>
+          <div class="swatch swatch-surface">Surface <code>#FFFDF8</code></div>
+          <div class="swatch swatch-ink">Encre <code>#171717</code></div>
+          <div class="swatch swatch-pink">Rose <code>#F43F8C</code></div>
+          <div class="swatch swatch-orange">Orange <code>#FF6B35</code></div>
+          <div class="swatch swatch-yellow">Jaune <code>#E8B923</code></div>
+          <div class="swatch swatch-cobalt">Cobalt <code>#3155D9</code></div>
+          <div class="swatch swatch-lime">Lime <code>#B7D93D</code></div>
+        </div>
+      </section>
+
+      <section class="lab-section" aria-labelledby="type-title">
+        <div class="lab-section-header">
+          <h2 class="lab-section-title" id="type-title">Trois voix typographiques</h2>
+          <span class="lab-section-number">02 / choisir</span>
+        </div>
+        <div class="type-grid">
+          <article class="type-card type-a">
+            <span class="type-index">A</span>
+            <p class="type-display">Bold<br />Wow</p>
+            <span class="type-hand">Pour ton ami</span>
+            <p class="type-copy">Anton / Permanent Marker / DM Sans - impact condensé et annotation marquée.</p>
+          </article>
+          <article class="type-card type-b">
+            <span class="type-index">B</span>
+            <p class="type-display">Juste<br />Pour toi</p>
+            <span class="type-hand">Avec toute mon affection</span>
+            <p class="type-copy">Bebas Neue / Caveat Brush / DM Sans - couverture éditoriale plus légère.</p>
+          </article>
+          <article class="type-card type-c">
+            <span class="type-index">C</span>
+            <p class="type-display">Joyeux<br />Anniversaire</p>
+            <span class="type-hand">Une petite pensée</span>
+            <p class="type-copy">Anton / Caveat Brush / DM Sans - contraste fort avec une écriture plus souple.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lab-section" aria-labelledby="collage-title">
+        <div class="lab-section-header">
+          <h2 class="lab-section-title" id="collage-title">Collage</h2>
+          <span class="lab-section-number">03 / matières</span>
+        </div>
+        <div class="collage-grid">
+          <div class="collage-sample">
+            <span class="tape">Pour toi !</span>
+            <span class="collage-sample-label">Ruban adhésif</span>
+          </div>
+          <div class="collage-sample">
+            <div class="torn-paper" style="width: 130px; height: 110px;"></div>
+            <span class="collage-sample-label">Papier déchiré</span>
+          </div>
+          <div class="collage-sample">
+            <div class="white-sticker">BE HAPPY</div>
+            <span class="collage-sample-label">Autocollant</span>
+          </div>
+          <div class="collage-sample">
+            <div class="photo-frame" style="width: 110px;">À REMPLACER</div>
+            <span class="collage-sample-label">Cadre photo</span>
+          </div>
+          <div class="collage-sample halftone">
+            <svg class="paper-doodle" aria-label="Étoile dessinée" viewBox="0 0 64 64">
+              <path d="M32 5L38 24L57 20L43 33L52 51L34 43L21 58L21 38L3 34L22 26Z" />
+            </svg>
+            <span class="collage-sample-label">Demi-teinte + étoile</span>
+          </div>
+          <div class="collage-sample">
+            <svg class="paper-doodle" aria-label="Flèche dessinée" viewBox="0 0 64 64">
+              <path d="M7 48C24 48 31 27 22 11M21 12L20 27M21 12L34 18" />
+            </svg>
+            <span class="collage-sample-label">Flèche SVG</span>
+          </div>
+          <div class="collage-sample checker">
+            <span class="collage-sample-label" style="background: var(--surface); padding: 4px;">Damier</span>
+          </div>
+          <div class="collage-sample paper-texture">
+            <span class="tape" style="--tape-color: var(--pink);">À REMPLACER</span>
+            <span class="collage-sample-label">Texture papier</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-section" aria-labelledby="ui-title">
+        <div class="lab-section-header">
+          <h2 class="lab-section-title" id="ui-title">Interface</h2>
+          <span class="lab-section-number">04 / composants</span>
+        </div>
+        <div class="ui-grid">
+          <div class="ui-panel">
+            <h3>Boutons</h3>
+            <div class="button-row">
+              <button class="site-button site-button-primary" type="button">Créer une carte</button>
+              <button class="site-button site-button-secondary" type="button">Voir les modèles</button>
+            </div>
+          </div>
+
+          <div class="ui-panel">
+            <h3>Champs</h3>
+            <div class="field-stack">
+              <label class="field-group">
+                <span class="field-label">Prénom du destinataire *</span>
+                <input class="field" type="text" value="Awa" aria-required="true" />
+              </label>
+              <label class="field-group">
+                <span class="field-label">Message *</span>
+                <textarea class="field field-textarea">Que cette nouvelle année t’apporte tout ce que tu mérites.</textarea>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-grid" aria-label="Composants de sélection">
+          <button class="preview-card" type="button" aria-pressed="false">
+            <strong>Pop Party</strong>
+            <span>Affiche pop et collage festif.</span>
+          </button>
+          <button class="preview-card" type="button" aria-pressed="true">
+            <strong>Type Explosion</strong>
+            <span>Typographie massive et expressive.</span>
+          </button>
+          <button class="preview-card" type="button" aria-pressed="false">
+            <strong>Voeux</strong>
+            <span><span class="soon-badge">Bientôt disponible</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="lab-section" aria-labelledby="motion-title">
+        <div class="lab-section-header">
+          <h2 class="lab-section-title" id="motion-title">Mouvement</h2>
+          <span class="lab-section-number">05 / rythme</span>
+        </div>
+        <div class="motion-panel">
+          <div class="motion-token"><strong>Rapide</strong><code>140ms / spring léger</code></div>
+          <div class="motion-token"><strong>Base</strong><code>240ms / standard</code></div>
+          <div class="motion-token"><strong>Lent</strong><code>480ms / sortie</code></div>
+          <div class="motion-token"><strong>Reduced motion</strong><code>0.01ms / pas de flotter</code></div>
+        </div>
+      </section>
+    </main>
+    <script src="../scripts/lab.js"></script>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+@import "./tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.site-button {
+  min-height: 48px;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 0.7rem 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-spring),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background var(--duration-base) var(--ease-standard);
+}
+
+.site-button:focus-visible,
+.field:focus-visible,
+.preview-card:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.site-button-primary {
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 5px 5px 0 var(--pink);
+}
+
+.site-button-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--cobalt);
+}
+
+.site-button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.field-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field-label {
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.field {
+  width: 100%;
+  min-height: 52px;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.75rem 0.9rem;
+}
+
+.field-textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.soon-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border: var(--border-hairline) solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.preview-card {
+  position: relative;
+  width: 100%;
+  min-height: 230px;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  text-align: left;
+  color: var(--ink);
+  transition: transform var(--duration-base) var(--ease-spring),
+    box-shadow var(--duration-base) var(--ease-spring);
+}
+
+.preview-card:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: 12px 14px 0 var(--ink);
+}
+
+.preview-card[aria-pressed="true"] {
+  background: var(--yellow);
+  box-shadow: 12px 12px 0 var(--pink);
+}
+
+.preview-card[aria-pressed="true"]::after {
+  content: "Sélectionné";
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border: var(--border-hairline) solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.tape {
+  --tape-color: var(--yellow);
+  position: relative;
+  display: inline-block;
+  background: var(--tape-color);
+  border: 1px solid rgba(23, 23, 23, 0.22);
+  padding: 0.35rem 0.75rem;
+  box-shadow: 0 2px 8px rgba(23, 23, 23, 0.12);
+  font-family: var(--font-hand-a);
+  transform: rotate(-2deg);
+}
+
+.torn-paper {
+  position: relative;
+  background: var(--surface);
+  clip-path: polygon(0 3%, 8% 1%, 17% 4%, 28% 1%, 40% 4%, 52% 1%, 64% 3%, 76% 0, 88% 3%, 100% 1%, 99% 96%, 89% 99%, 78% 96%, 65% 100%, 52% 97%, 39% 99%, 27% 96%, 14% 100%, 0 97%);
+}
+
+.white-sticker {
+  border: 8px solid var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: 4px 5px 0 rgba(23, 23, 23, 0.16);
+  background: var(--ink);
+  color: var(--surface);
+  transform: rotate(3deg);
+}
+
+.photo-frame {
+  border: 10px solid var(--surface);
+  border-bottom-width: 34px;
+  box-shadow: var(--shadow-sm);
+  background: #d3cdbc;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transform: rotate(-2deg);
+}
+
+.photo-frame::after {
+  content: "PHOTO À REMPLACER";
+  width: 100%;
+  text-align: center;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 900;
+  position: absolute;
+  bottom: 8px;
+}
+
+.halftone {
+  background-image:
+    radial-gradient(circle, var(--ink) 1.2px, transparent 1.4px);
+  background-size: 7px 7px;
+  background-color: var(--surface);
+}
+
+.paper-doodle {
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.checker {
+  background:
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%, transparent 75%, var(--ink) 75%),
+    linear-gradient(45deg, var(--ink) 25%, var(--surface) 25%, var(--surface) 75%, var(--ink) 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.paper-texture {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(23, 23, 23, 0.09) 0.55px, transparent 0.75px),
+    radial-gradient(rgba(255, 253, 248, 0.8) 0.55px, transparent 0.75px);
+  background-position: 0 0, 4px 5px;
+  background-size: 9px 9px;
+}
