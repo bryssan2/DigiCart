@@ -1,6 +1,6 @@
 (function () {
   window.DigiCartSupabaseConfig = Object.freeze({
     url: "https://hoypzbwhgpoqutmxeopa.supabase.co",
-    anonKey: "REPLACE_WITH_SUPABASE_PUBLISHABLE_OR_ANON_KEY",
+    anonKey: "sb_publishable_3KljoN8BrUmFh_a4romOlQ_Px6cUm-l",
   });
 })();
