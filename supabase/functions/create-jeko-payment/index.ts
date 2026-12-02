@@ -5,7 +5,7 @@ import {
   readJson,
   serviceClient,
 } from "../_shared/supabase.ts";
-import { JekoPaymentProvider } from "../_shared/payment-provider.ts";
+import { JekoPaymentLinkCreationError, JekoPaymentProvider } from "../_shared/payment-provider.ts";
 
 const fixedAmountCents = 70000;
 const currency = "XOF";
@@ -48,11 +48,16 @@ Deno.serve(async (request: Request) => {
     if (claim.state === "not_found") return jsonResponse({ error: "Cette commande n’existe pas." }, 404);
     if (claim.state === "already_paid") return jsonResponse({ state: "paid" }, 409);
     if (claim.state === "cancelled") return jsonResponse({ error: "Cette commande a été annulée." }, 409);
+    if (claim.state === "reconcile_required") {
+      return jsonResponse({
+        error: "Plusieurs tentatives de paiement sont en attente pour cette commande. Vérifie leur statut avant toute reprise.",
+      }, 409);
+    }
     if (claim.state === "in_progress") {
       return jsonResponse({ state: "creating", message: "Le lien de paiement est en préparation. Réessaie dans quelques instants." }, 202);
     }
 
-    if (claim.state === "existing") {
+    if (claim.state === "existing" || claim.state === "failed_existing") {
       if (!claim.payment_link_id || !claim.payment_url) {
         return jsonResponse({ state: "pending", message: "Le paiement est en cours de vérification." }, 202);
       }
@@ -65,6 +70,7 @@ Deno.serve(async (request: Request) => {
       }
       if (
         existingLink.id !== claim.payment_link_id
+        || existingLink.storeId !== storeId
         || existingLink.amount.amount !== fixedAmountCents
         || existingLink.amount.currency !== currency
         || existingLink.allowMultiplePayments !== false
@@ -73,35 +79,58 @@ Deno.serve(async (request: Request) => {
         return jsonResponse({ error: "Les détails du lien de paiement ne correspondent plus à la commande." }, 502);
       }
       if (existingLink.canReceivePayments !== true) {
-        return jsonResponse({ state: "pending", message: "Nous vérifions la réception du paiement. Cette page sera mise à jour automatiquement." }, 202);
+        return jsonResponse({
+          state: "unavailable",
+          message: "Jèko indique que ce lien ne peut plus recevoir de paiement. Il peut déjà avoir été utilisé; la commande reste en attente de confirmation vérifiée.",
+        });
       }
-      return jsonResponse({ state: "ready", payment_url: claim.payment_url });
+      if (claim.state === "failed_existing") {
+        const { data: resumed, error: resumeError } = await client.rpc("resume_jeko_payment", {
+          p_payment_id: claim.payment_id,
+        });
+        if (resumeError) {
+          console.error("Failed Jèko payment could not be resumed:", resumeError.message);
+          return jsonResponse({ error: "Le paiement a changé d’état. Vérifie la commande avant de réessayer." }, 503);
+        }
+        if (resumed?.state === "already_paid") return jsonResponse({ state: "paid" }, 409);
+        if (resumed?.state === "cancelled") return jsonResponse({ error: "Cette commande a été annulée." }, 409);
+        if (resumed?.state !== "resumed") {
+          return jsonResponse({
+            state: "creating",
+            message: "Le statut du paiement a changé pendant sa vérification. Vérifie la commande avant de réessayer.",
+          }, 202);
+        }
+      }
+      return jsonResponse({ state: "ready", payment_url: existingLink.link });
     }
 
     let link;
     try {
       link = await provider.createPaymentLink("Carte digitale personnalisée DigiCart", fixedAmountCents, currency);
     } catch (error) {
-      await client.rpc("fail_jeko_payment_creation", {
-        p_payment_id: claim.payment_id,
-        p_failure_code: error instanceof Error ? error.message : "provider_error",
-      });
       console.error("Jèko payment-link request failed:", error);
-      return jsonResponse({ error: "Jèko n’a pas pu confirmer le lien de paiement. Aucun paiement n’a été déclaré réussi." }, 502);
-    }
+      if (error instanceof JekoPaymentLinkCreationError && error.definitivelyRejected) {
+        const { error: failError } = await client.rpc("fail_jeko_payment_creation", {
+          p_payment_id: claim.payment_id,
+          p_failure_code: `jeko_http_${error.status}`,
+        });
+        if (failError) {
+          console.error("Definitive Jèko rejection could not be recorded:", failError.message);
+          return jsonResponse({
+            state: "creating",
+            message: "Jèko a refusé la demande, mais son résultat n’a pas pu être enregistré. Ne relance pas le paiement; réessaie après vérification.",
+          }, 503);
+        }
+        return jsonResponse({
+          state: "failed",
+          message: "Jèko a refusé la création du lien. Tu peux réessayer sur cette même commande.",
+        }, 502);
+      }
 
-    if (
-      link.amount.amount !== fixedAmountCents
-      || link.amount.currency !== currency
-      || link.allowMultiplePayments !== false
-      || link.canReceivePayments !== true
-    ) {
-      await client.rpc("fail_jeko_payment_creation", {
-        p_payment_id: claim.payment_id,
-        p_failure_code: "provider_response_mismatch",
-      });
-      console.error("Jèko payment-link response failed validation.");
-      return jsonResponse({ error: "Les détails du lien de paiement ne correspondent pas aux paramètres attendus." }, 502);
+      return jsonResponse({
+        state: "creating",
+        message: "La réponse de Jèko est incertaine. Ne relance pas une nouvelle création; le statut sera vérifié avant toute reprise.",
+      }, 503);
     }
 
     const { data: saved, error: saveError } = await client.rpc("complete_jeko_payment_creation", {
@@ -111,7 +140,29 @@ Deno.serve(async (request: Request) => {
     });
     if (saveError || saved !== true) {
       console.error("Jèko payment-link persistence failed:", saveError?.message || "claim no longer active");
-      return jsonResponse({ error: "Le lien a été créé mais ne peut pas être associé à la commande. Contacte l’assistance avant de payer." }, 500);
+      return jsonResponse({
+        state: "creating",
+        message: "Jèko a peut-être créé le lien, mais son association à la commande doit être vérifiée. Ne paie pas avant cette vérification.",
+      }, 503);
+    }
+
+    if (
+      link.amount.amount !== fixedAmountCents
+      || link.amount.currency !== currency
+      || link.allowMultiplePayments !== false
+    ) {
+      console.error("Jèko payment-link response failed validation.");
+      return jsonResponse({
+        state: "unavailable",
+        message: "Les détails du lien Jèko ne correspondent pas à la commande. Aucun lien ne sera affiché; une vérification est nécessaire.",
+      }, 502);
+    }
+
+    if (link.canReceivePayments !== true) {
+      return jsonResponse({
+        state: "unavailable",
+        message: "Jèko indique que ce lien ne peut pas recevoir de paiement. Il ne sera pas affiché et aucune seconde tentative ne sera créée automatiquement.",
+      });
     }
 
     return jsonResponse({ state: "ready", payment_url: link.link });

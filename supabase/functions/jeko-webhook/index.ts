@@ -1,14 +1,9 @@
 import { jsonResponse, randomToken, requiredEnv, serviceClient } from "../_shared/supabase.ts";
-
-function constantTimeHexMatch(expected: Uint8Array, suppliedHex: string) {
-  if (!/^[0-9a-f]{64}$/.test(suppliedHex)) return false;
-  let mismatch = 0;
-  for (let index = 0; index < expected.length; index += 1) {
-    const supplied = Number.parseInt(suppliedHex.slice(index * 2, index * 2 + 2), 16);
-    mismatch |= expected[index] ^ supplied;
-  }
-  return mismatch === 0;
-}
+import {
+  readBoundedBody,
+  RequestBodyTooLargeError,
+  verifyJekoSignature,
+} from "../_shared/webhook-security.ts";
 
 Deno.serve(async (request: Request) => {
   if (request.method !== "POST") return jsonResponse({ error: "Method not allowed." }, 405);
@@ -16,19 +11,9 @@ Deno.serve(async (request: Request) => {
   try {
     const signature = request.headers.get("Jeko-Signature") || "";
     const eventName = request.headers.get("Jeko-Event") || "";
-    const rawBody = await request.arrayBuffer();
-    if (rawBody.byteLength > 64_000) return jsonResponse({ error: "Payload too large." }, 413);
-
+    const rawBody = await readBoundedBody(request);
     const secret = requiredEnv("JEKO_WEBHOOK_SECRET");
-    const key = await crypto.subtle.importKey(
-      "raw",
-      new TextEncoder().encode(secret),
-      { name: "HMAC", hash: "SHA-256" },
-      false,
-      ["sign"],
-    );
-    const expected = new Uint8Array(await crypto.subtle.sign("HMAC", key, rawBody));
-    if (!constantTimeHexMatch(expected, signature)) {
+    if (!await verifyJekoSignature(rawBody, signature, secret)) {
       return jsonResponse({ error: "Invalid signature." }, 401);
     }
 
@@ -93,8 +78,14 @@ Deno.serve(async (request: Request) => {
     if (data?.state === "retry") {
       return jsonResponse({ error: "Payment link is not registered yet." }, 503);
     }
+    if (data?.state === "duplicate_payment") {
+      console.error("Jèko reported another successful payment for an already-paid DigiCart order.");
+    }
     return jsonResponse({ received: true, state: data?.state || "processed" });
   } catch (error) {
+    if (error instanceof RequestBodyTooLargeError) {
+      return jsonResponse({ error: "Payload too large." }, 413);
+    }
     console.error("Unexpected Jèko webhook error:", error);
     return jsonResponse({ error: "Temporary webhook processing failure." }, 503);
   }

@@ -38,7 +38,7 @@ Deno.serve(async (request: Request) => {
         .eq("id", order.card_id)
         .maybeSingle(),
       client.from("payments")
-        .select("status, payment_url, provider_payment_link_id")
+        .select("status")
         .eq("order_id", order.id)
         .order("created_at", { ascending: false })
         .limit(1)
@@ -56,7 +56,7 @@ Deno.serve(async (request: Request) => {
       status: expired ? "expired" : order.status,
       payment_status: payment?.status || "not_started",
       amount_xof: order.amount_xof,
-      payment_url: payment?.status === "pending" ? payment.payment_url : null,
+      payment_url: null,
       share_token: card?.status === "published" && !expired ? card.public_token : null,
       expires_at: card?.expires_at || null,
       card: card ? {

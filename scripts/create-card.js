@@ -561,6 +561,7 @@
   let paymentPollTimer = null;
   let paymentPollAttempts = 0;
   let restoredOrder = false;
+  let paymentLinkWarning = "";
 
   function showPaymentMessage(message, stateName) {
     paymentStatus.hidden = false;
@@ -588,22 +589,29 @@
     paymentLink.hidden = false;
   }
 
+  function hidePaymentLink() {
+    paymentLink.hidden = true;
+    paymentLink.removeAttribute("href");
+  }
+
   function updateOrderStatus(order) {
     if (order.status === "published" && order.share_token) {
       const cardUrl = new URL("./card.html", window.location.href);
       cardUrl.searchParams.set("token", order.share_token);
       shareUrlInput.value = cardUrl.toString();
       shareDetails.hidden = false;
-      paymentLink.hidden = true;
+      hidePaymentLink();
       showPaymentMessage("Paiement confirmé. La carte est publiée et son lien est prêt à partager.", "success");
       window.clearTimeout(paymentPollTimer);
       return true;
     }
 
     if (order.status === "failed" || order.status === "cancelled") {
+      hidePaymentLink();
+      confirmButton.textContent = order.status === "failed" ? "Réessayer le paiement" : confirmButton.textContent;
       showPaymentMessage(
         order.status === "failed"
-          ? "Le paiement n’a pas été confirmé. Tu peux réessayer depuis le lien Jèko."
+          ? "Jèko a signalé un échec. Tu peux réessayer sur cette même commande."
           : "Cette commande a été annulée.",
         "error",
       );
@@ -612,13 +620,19 @@
     }
 
     if (order.status === "expired") {
+      hidePaymentLink();
       showPaymentMessage("La période de disponibilité de cette carte est terminée.", "error");
       window.clearTimeout(paymentPollTimer);
       return true;
     }
 
-    if (order.payment_url) setPaymentLink(order.payment_url);
-    showPaymentMessage("Nous attendons la confirmation de Jèko. La carte ne sera publiée qu’après vérification du paiement.", "pending");
+    confirmButton.textContent = "Vérifier ou ouvrir le paiement";
+    showPaymentMessage(
+      paymentLinkWarning || (paymentLink.hidden
+        ? "Commande conservée. Utilise le bouton pour vérifier le lien auprès de Jèko; la carte ne sera publiée qu’après confirmation serveur."
+        : "Lien vérifié auprès de Jèko. Ouvre-le pour payer; la carte ne sera publiée qu’après confirmation serveur."),
+      paymentLinkWarning ? "error" : "pending",
+    );
     return false;
   }
 
@@ -650,7 +664,10 @@
         paymentPollTimer = window.setTimeout(checkOrderStatus, 5000);
       }
     } catch (error) {
-      showPaymentMessage(error.message || "Le statut du paiement est temporairement indisponible.", "error");
+      showPaymentMessage(
+        paymentLinkWarning || error.message || "Le statut du paiement est temporairement indisponible.",
+        "error",
+      );
       if (paymentPollAttempts < 60) {
         paymentPollAttempts += 1;
         paymentPollTimer = window.setTimeout(checkOrderStatus, 10000);
@@ -674,6 +691,8 @@
 
   async function startPayment() {
     confirmButton.disabled = true;
+    paymentLinkWarning = "";
+    hidePaymentLink();
     paymentPollAttempts = 0;
     try {
       await window.DigiCartSupabase.getSession();
@@ -702,19 +721,68 @@
 
       showPaymentMessage("Le lien de paiement sécurisé est en préparation…", "pending");
       const result = await window.DigiCartSupabase.createPayment(state.orderId);
-      if (result.payment_url) setPaymentLink(result.payment_url);
       if (result.state === "ready") {
+        paymentLinkWarning = "";
+        setPaymentLink(result.payment_url);
         showPaymentMessage("Commande enregistrée. Ouvre le lien Jèko pour payer 700 FCFA. La confirmation reviendra ici après vérification serveur.", "pending");
+      } else if (result.state === "unavailable") {
+        paymentLinkWarning = result.message || "Jèko indique que le lien ne peut plus recevoir de paiement. La commande reste en attente de confirmation vérifiée.";
+        showPaymentMessage(paymentLinkWarning, "error");
+      } else if (result.state === "creating") {
+        paymentLinkWarning = result.message || "La création du lien doit être vérifiée. Ne relance pas une seconde demande.";
+        showPaymentMessage(paymentLinkWarning, "pending");
+      } else if (result.state === "failed") {
+        paymentLinkWarning = result.message || "Jèko a refusé la création du lien. Tu peux réessayer sur cette même commande.";
+        showPaymentMessage(paymentLinkWarning, "error");
       } else {
         showPaymentMessage(result.message || "Le paiement est en cours de vérification. La page cherchera automatiquement sa confirmation.", "pending");
       }
       checkOrderStatus();
     } catch (error) {
-      showPaymentMessage(error.message || "Le paiement ne peut pas être préparé pour le moment.", "error");
+      if (error.response?.state === "paid") {
+        paymentLinkWarning = "";
+        paymentPollAttempts = 0;
+        checkOrderStatus();
+      } else {
+        paymentLinkWarning = error.message || "Le paiement ne peut pas être préparé pour le moment.";
+        showPaymentMessage(paymentLinkWarning, "error");
+        if (state.orderId) checkOrderStatus();
+      }
     } finally {
       confirmButton.disabled = false;
     }
   }
+
+  let linkRevalidationInProgress = false;
+  document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState !== "visible" || !state.orderId || paymentLink.hidden || linkRevalidationInProgress) return;
+    linkRevalidationInProgress = true;
+    hidePaymentLink();
+    try {
+      const result = await window.DigiCartSupabase.createPayment(state.orderId);
+      if (result.state === "ready") {
+        paymentLinkWarning = "";
+        setPaymentLink(result.payment_url);
+      } else if (result.state === "unavailable") {
+        paymentLinkWarning = result.message || "Jèko indique que le lien ne peut plus recevoir de paiement. La commande reste en attente de confirmation vérifiée.";
+        showPaymentMessage(paymentLinkWarning, "error");
+      } else {
+        paymentLinkWarning = "La disponibilité du lien n’a pas pu être confirmée. Il reste masqué; vérifie la commande avant de réessayer.";
+        showPaymentMessage(paymentLinkWarning, "error");
+      }
+    } catch (error) {
+      if (error.response?.state === "paid") {
+        paymentLinkWarning = "";
+        paymentPollAttempts = 0;
+        checkOrderStatus();
+      } else {
+        paymentLinkWarning = "La disponibilité du lien ne peut pas être vérifiée pour le moment. Il reste masqué; réessaie sans créer une nouvelle commande.";
+        showPaymentMessage(paymentLinkWarning, "error");
+      }
+    } finally {
+      linkRevalidationInProgress = false;
+    }
+  });
 
   confirmButton.addEventListener("click", startPayment);
   document.querySelector("[data-check-order]").addEventListener("click", () => {
@@ -773,11 +841,12 @@
     document.querySelector("[data-photo-add]").hidden = false;
     document.querySelector("[data-photo-remove]").hidden = true;
     setPhotoStatus("Tu peux continuer sans photo.", "");
-    paymentLink.hidden = true;
+    hidePaymentLink();
     shareDetails.hidden = true;
     paymentStatus.hidden = true;
     confirmButton.hidden = false;
     confirmButton.disabled = false;
+    confirmButton.textContent = "Enregistrer et passer au paiement";
     newCardButton.hidden = true;
     setStep(1, true);
   });
