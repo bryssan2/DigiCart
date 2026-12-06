@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#F5F0E6" />
-    <meta name="description" content="Choisis une carte, écris ton message et prépare-la pour la personne à qui tu penses." />
+    <meta name="description"
+      content="Choisis une carte, écris ton message et prépare-la pour la personne à qui tu penses." />
     <title>Créer une carte — DigiCart</title>
     <link rel="stylesheet" href="../styles/birthday.css" />
     <link rel="stylesheet" href="../styles/create-card.css" />
@@ -21,191 +22,275 @@
 
     <main class="creator-main" id="creator-main">
       <header class="creator-heading">
-        <p class="birthday-kicker"><span aria-hidden="true"></span> Une pensée prend forme</p>
-        <h1>Donnons forme à ta pensée.</h1>
-        <p>Choisis son allure, trouve les mots justes et prépare la surprise.</p>
+        <p class="birthday-kicker"><span aria-hidden="true"></span> On passe à
+          la création !</p>
+        <h1>Allez, préparons sa surprise.</h1>
+        <p>On va faire ça ensemble. Choisis d'abord ton modèle, ajoute ton
+          message et prépare la façon dont la personne découvrira sa carte.</p>
       </header>
 
       <nav class="creator-progress" aria-label="Progression de création">
         <ol>
-          <li data-progress-step="1" aria-current="step"><span>1</span><span>Choisir</span></li>
-          <li data-progress-step="2"><span>2</span><span>Écrire</span></li>
-          <li data-progress-step="3"><span>3</span><span>Découverte</span></li>
-          <li data-progress-step="4"><span>4</span><span>Relire</span></li>
-          <li data-progress-step="5"><span>5</span><span>Vérifier</span></li>
+          <li data-progress-step="1"
+            aria-current="step"><span>1</span><span> Le modèle</span></li>
+          <li data-progress-step="2"><span>2</span><span>Ton message</span></li>
+          <li data-progress-step="3"><span>3</span><span>La
+              découverte</span></li>
+          <li data-progress-step="4"><span>4</span><span>L'aperçu</span></li>
+          <li data-progress-step="5"><span>5</span><span>Le paiement</span></li>
         </ol>
         <p data-step-counter>Étape 1 sur 5</p>
       </nav>
 
-      <section class="creator-step" data-step-panel="1" aria-labelledby="model-step-title">
+      <section class="creator-step" data-step-panel="1"
+        aria-labelledby="model-step-title">
         <div class="creator-step-heading">
           <p class="creator-step-kicker">Donner une forme à ta pensée</p>
-          <h2 id="model-step-title">Quelle carte pourrait lui faire plaisir&nbsp;?</h2>
-          <p>Choisis celle qui te parle. Tu pourras encore en changer avant de continuer.</p>
+          <h2 id="model-step-title">Quelle carte pourrait lui faire
+            plaisir&nbsp;?</h2>
+          <p>Choisis celle qui te parle. Tu pourras encore en changer avant de
+            continuer.</p>
         </div>
-        <div class="birthday-model-grid creator-model-grid" data-birthday-models data-creation-picker aria-label="Choisir un modèle de carte"></div>
-        <p class="creator-selection-status" data-model-status aria-live="polite">Choisis une carte pour commencer.</p>
+        <div class="birthday-model-grid creator-model-grid" data-birthday-models
+          data-creation-picker aria-label="Choisir un modèle de carte"></div>
+        <p class="creator-selection-status" data-model-status
+          aria-live="polite">Choisis une carte pour commencer.</p>
         <div class="creator-step-actions">
           <span></span>
-          <button class="birthday-button" type="button" data-next-step="2" disabled>Continuer <span aria-hidden="true">→</span></button>
+          <button class="birthday-button" type="button" data-next-step="2"
+            disabled>Continuer <span aria-hidden="true">→</span></button>
         </div>
       </section>
 
-      <section class="creator-step" data-step-panel="2" aria-labelledby="personalize-step-title" hidden>
+      <section class="creator-step" data-step-panel="2"
+        aria-labelledby="personalize-step-title" hidden>
         <div class="creator-step-heading">
-          <p class="creator-step-kicker">Donner ta voix à la carte</p>
-          <h2 id="personalize-step-title">À qui penses-tu&nbsp;?</h2>
-          <p>Écris son prénom et ton message. Une photo peut aussi prendre sa place sur la carte.</p>
+          <p class="creator-step-kicker">Maintenant, on ajoute ta touche.</p>
+          <h2 id="personalize-step-title">À qui prépare-t-on cette surprise
+            ?</h2>
+          <p>Écris son prénom et ton message. Une photo peut aussi prendre sa
+            place sur la carte.</p>
         </div>
         <div class="creator-editor-layout">
-        <form class="creator-form" data-creator-form novalidate>
-          <div class="creator-required-fields">
-            <label class="creator-field">
-              <span>Son prénom</span>
-              <small class="creator-error" id="recipient-error" data-error-for="recipient" hidden></small>
-              <input name="recipient" autocomplete="given-name" required aria-describedby="recipient-help recipient-error" />
-              <small id="recipient-help">C’est son prénom qui apparaîtra sur la carte.</small>
-            </label>
-            <label class="creator-field">
-              <span>Ton prénom, pour signer</span>
-              <small class="creator-error" id="sender-error" data-error-for="sender" hidden></small>
-              <input name="sender" autocomplete="nickname" required aria-describedby="sender-help sender-error" />
-              <small id="sender-help">Il apparaîtra au bas de la carte.</small>
-            </label>
-            <label class="creator-field creator-message-field">
-              <span>Les mots que tu veux lui dire</span>
-              <small class="creator-error" id="message-error" data-error-for="message" hidden></small>
-              <textarea name="message" rows="5" maxlength="500" required aria-describedby="message-count message-error"></textarea>
-              <small class="creator-field-meta"><span>Écris-le à ta façon. Tu peux aussi partir d’une idée ci-dessous.</span><span data-message-count>0 / 500</span></small>
-            </label>
-          </div>
-
-          <fieldset class="suggestion-fieldset">
-            <legend>Besoin d’un point de départ&nbsp;?</legend>
-            <p>Choisis une idée, puis ajuste-la pour qu’elle te ressemble.</p>
-            <div class="suggestion-tabs" role="tablist" aria-label="Tonalité des suggestions">
-              <button type="button" role="tab" id="tone-touching-tab" aria-controls="tone-touching" aria-selected="true" data-tone-tab="touchant">Touchant</button>
-              <button type="button" role="tab" id="tone-funny-tab" aria-controls="tone-funny" aria-selected="false" data-tone-tab="drole" tabindex="-1">Drôle</button>
-              <button type="button" role="tab" id="tone-close-tab" aria-controls="tone-close" aria-selected="false" data-tone-tab="complice" tabindex="-1">Complice</button>
-              <button type="button" role="tab" id="tone-simple-tab" aria-controls="tone-simple" aria-selected="false" data-tone-tab="simple" tabindex="-1">Simple</button>
+          <form class="creator-form" data-creator-form novalidate>
+            <div class="creator-required-fields">
+              <label class="creator-field">
+                <span>Son prénom</span>
+                <small class="creator-error" id="recipient-error"
+                  data-error-for="recipient" hidden></small>
+                <input name="recipient" autocomplete="given-name" required
+                  aria-describedby="recipient-help recipient-error" />
+                <small id="recipient-help">C’est son prénom qui apparaîtra sur
+                  la carte.</small>
+              </label>
+              <label class="creator-field">
+                <span>Ton prénom, pour signer</span>
+                <small class="creator-error" id="sender-error"
+                  data-error-for="sender" hidden></small>
+                <input name="sender" autocomplete="nickname" required
+                  aria-describedby="sender-help sender-error" />
+                <small id="sender-help">Il apparaîtra au bas de la
+                  carte.</small>
+              </label>
+              <label class="creator-field creator-message-field">
+                <span>Les mots que tu veux lui dire</span>
+                <small class="creator-error" id="message-error"
+                  data-error-for="message" hidden></small>
+                <textarea name="message" rows="5" maxlength="500" required
+                  aria-describedby="message-count message-error"></textarea>
+                <small class="creator-field-meta"><span>Écris-le à ta façon. Tu
+                    peux aussi partir d’une idée ci-dessous.</span><span
+                    data-message-count>0 / 500</span></small>
+              </label>
             </div>
-            <div class="suggestion-list" id="tone-touching" role="tabpanel" aria-labelledby="tone-touching-tab" data-suggestion-panel="touchant"></div>
-            <div class="suggestion-list" id="tone-funny" role="tabpanel" aria-labelledby="tone-funny-tab" data-suggestion-panel="drole" hidden></div>
-            <div class="suggestion-list" id="tone-close" role="tabpanel" aria-labelledby="tone-close-tab" data-suggestion-panel="complice" hidden></div>
-            <div class="suggestion-list" id="tone-simple" role="tabpanel" aria-labelledby="tone-simple-tab" data-suggestion-panel="simple" hidden></div>
-          </fieldset>
 
-          <section class="creator-photo" aria-labelledby="photo-title">
-            <div>
-              <h3 id="photo-title">Une photo <span>Facultative</span></h3>
-              <p>Ajoute un souvenir en image, ou continue sans photo. JPEG, PNG ou WebP · 10 Mo maximum.</p>
-            </div>
-            <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" data-photo-input aria-label="Choisir une photo" aria-hidden="true" tabindex="-1" />
-            <div class="creator-photo-actions">
-              <button class="creator-secondary-button" type="button" data-photo-add>Ajouter une photo</button>
-              <button class="creator-text-button" type="button" data-photo-remove hidden>Supprimer la photo</button>
-            </div>
-            <div class="creator-photo-preview" data-photo-preview hidden>
-              <img data-photo-image alt="Aperçu de la photo choisie" />
-              <span data-photo-filename></span>
-            </div>
-            <p class="creator-photo-status" data-photo-status role="status" aria-live="polite">Tu peux continuer sans photo.</p>
-          </section>
+            <fieldset class="suggestion-fieldset">
+              <legend>Besoin d’un point de départ&nbsp;?</legend>
+              <p>Choisis une idée, puis ajuste-la pour qu’elle te ressemble.</p>
+              <div class="suggestion-tabs" role="tablist"
+                aria-label="Tonalité des suggestions">
+                <button type="button" role="tab" id="tone-touching-tab"
+                  aria-controls="tone-touching" aria-selected="true"
+                  data-tone-tab="touchant">Touchant</button>
+                <button type="button" role="tab" id="tone-funny-tab"
+                  aria-controls="tone-funny" aria-selected="false"
+                  data-tone-tab="drole" tabindex="-1">Drôle</button>
+                <button type="button" role="tab" id="tone-close-tab"
+                  aria-controls="tone-close" aria-selected="false"
+                  data-tone-tab="complice" tabindex="-1">Complice</button>
+                <button type="button" role="tab" id="tone-simple-tab"
+                  aria-controls="tone-simple" aria-selected="false"
+                  data-tone-tab="simple" tabindex="-1">Simple</button>
+              </div>
+              <div class="suggestion-list" id="tone-touching" role="tabpanel"
+                aria-labelledby="tone-touching-tab"
+                data-suggestion-panel="touchant"></div>
+              <div class="suggestion-list" id="tone-funny" role="tabpanel"
+                aria-labelledby="tone-funny-tab" data-suggestion-panel="drole"
+                hidden></div>
+              <div class="suggestion-list" id="tone-close" role="tabpanel"
+                aria-labelledby="tone-close-tab"
+                data-suggestion-panel="complice" hidden></div>
+              <div class="suggestion-list" id="tone-simple" role="tabpanel"
+                aria-labelledby="tone-simple-tab" data-suggestion-panel="simple"
+                hidden></div>
+            </fieldset>
 
-          <div class="creator-form-error" data-form-error role="alert" hidden></div>
-        </form>
+            <section class="creator-photo" aria-labelledby="photo-title">
+              <div>
+                <h3 id="photo-title">Une photo <span>Facultative</span></h3>
+                <p>Ajoute un souvenir en image, ou continue sans photo. JPEG,
+                  PNG ou WebP · 10 Mo maximum.</p>
+              </div>
+              <input class="sr-only" type="file"
+                accept="image/jpeg,image/png,image/webp" data-photo-input
+                aria-label="Choisir une photo" aria-hidden="true"
+                tabindex="-1" />
+              <div class="creator-photo-actions">
+                <button class="creator-secondary-button" type="button"
+                  data-photo-add>Ajouter une photo</button>
+                <button class="creator-text-button" type="button"
+                  data-photo-remove hidden>Supprimer la photo</button>
+              </div>
+              <div class="creator-photo-preview" data-photo-preview hidden>
+                <img data-photo-image alt="Aperçu de la photo choisie" />
+                <span data-photo-filename></span>
+              </div>
+              <p class="creator-photo-status" data-photo-status role="status"
+                aria-live="polite">Tu peux continuer sans photo.</p>
+            </section>
 
-        <aside class="creator-inline-preview" aria-label="Aperçu en direct">
-          <div class="creator-inline-preview-heading">
-            <h3>Aperçu en direct</h3>
-            <p>Chaque détail rejoint la carte au fil de ta saisie.</p>
-          </div>
-          <p class="creator-inline-preview-prompt" data-inline-preview-prompt>Choisis un modèle pour afficher l’aperçu.</p>
-          <iframe data-inline-preview-frame title="Aperçu en direct de ta carte" hidden></iframe>
-        </aside>
+            <div class="creator-form-error" data-form-error role="alert"
+              hidden></div>
+          </form>
+
+          <aside class="creator-inline-preview" aria-label="Aperçu en direct">
+            <div class="creator-inline-preview-heading">
+              <h3>Aperçu en direct</h3>
+              <p>Chaque détail rejoint la carte au fil de ta saisie.</p>
+            </div>
+            <p class="creator-inline-preview-prompt"
+              data-inline-preview-prompt>Choisis un modèle pour afficher
+              l’aperçu.</p>
+            <iframe data-inline-preview-frame
+              title="Aperçu en direct de ta carte" hidden></iframe>
+          </aside>
         </div>
 
         <button class="creator-preview-link" type="button" data-open-preview>
           <span aria-hidden="true">▧</span> Voir la carte prendre forme
         </button>
         <div class="creator-step-actions">
-          <button class="creator-secondary-button" type="button" data-previous-step="1">← Changer de modèle</button>
-          <button class="birthday-button" type="button" data-next-step="3">Continuer <span aria-hidden="true">→</span></button>
+          <button class="creator-secondary-button" type="button"
+            data-previous-step="1">← Changer de modèle</button>
+          <button class="birthday-button" type="button"
+            data-next-step="3">Continuer <span
+              aria-hidden="true">→</span></button>
         </div>
       </section>
 
-      <section class="creator-step" data-step-panel="3" aria-labelledby="reveal-step-title" hidden>
+      <section class="creator-step" data-step-panel="3"
+        aria-labelledby="reveal-step-title" hidden>
         <div class="creator-step-heading">
           <p class="creator-step-kicker">Préparer la découverte</p>
-          <h2 id="reveal-step-title">Comment la personne découvrira-t-elle sa carte&nbsp;?</h2>
-          <p>Choisis la façon dont la carte s’ouvrira. Les options proposées fonctionnent avec ton modèle.</p>
+          <h2 id="reveal-step-title">Comment la personne découvrira-t-elle sa
+            carte&nbsp;?</h2>
+          <p>Choisis la façon dont la carte s’ouvrira. Les options proposées
+            fonctionnent avec ton modèle.</p>
         </div>
         <fieldset class="reveal-choice-fieldset">
           <legend class="sr-only">Choisir un mode de révélation</legend>
           <div class="reveal-choice-list" data-reveal-options></div>
         </fieldset>
         <div class="creator-step-actions">
-          <button class="creator-secondary-button" type="button" data-previous-step="2">← Personnalisation</button>
-          <button class="birthday-button" type="button" data-next-step="4">Continuer vers l’aperçu <span aria-hidden="true">→</span></button>
+          <button class="creator-secondary-button" type="button"
+            data-previous-step="2">← Personnalisation</button>
+          <button class="birthday-button" type="button"
+            data-next-step="4">Continuer vers l’aperçu <span
+              aria-hidden="true">→</span></button>
         </div>
       </section>
 
-      <section class="creator-step" data-step-panel="4" aria-labelledby="preview-step-title" hidden>
+      <section class="creator-step" data-step-panel="4"
+        aria-labelledby="preview-step-title" hidden>
         <div class="creator-step-heading">
           <p class="creator-step-kicker">La pensée a pris forme</p>
-          <h2 id="preview-step-title">Un dernier regard avant de la partager.</h2>
-          <p>Voici la carte telle que la personne la découvrira, sans l’animation d’ouverture.</p>
+          <h2 id="preview-step-title">Un dernier regard avant de la
+            partager.</h2>
+          <p>Voici la carte telle que la personne la découvrira, sans
+            l’animation d’ouverture.</p>
         </div>
         <div class="creator-preview-summary" data-preview-summary></div>
         <button class="creator-preview-link" type="button" data-open-preview>
           <span aria-hidden="true">▧</span> Voir la carte en grand
         </button>
         <div class="creator-step-actions">
-          <button class="creator-secondary-button" type="button" data-previous-step="3">← Mode de révélation</button>
-          <button class="birthday-button" type="button" data-next-step="5">Continuer vers la validation <span aria-hidden="true">→</span></button>
+          <button class="creator-secondary-button" type="button"
+            data-previous-step="3">← Mode de révélation</button>
+          <button class="birthday-button" type="button"
+            data-next-step="5">Continuer vers la validation <span
+              aria-hidden="true">→</span></button>
         </div>
       </section>
 
-      <section class="creator-step" data-step-panel="5" aria-labelledby="validation-step-title" hidden>
+      <section class="creator-step" data-step-panel="5"
+        aria-labelledby="validation-step-title" hidden>
         <div class="creator-step-heading">
           <p class="creator-step-kicker">Avant la prochaine étape</p>
           <h2 id="validation-step-title">Vérifie les détails de ta carte.</h2>
           <p>Relis ton récapitulatif et son prix avant d’ouvrir le paiement.</p>
         </div>
         <div class="creator-recap" data-creator-recap></div>
-        <p class="creator-price"><span>Prix de la carte</span><strong>700 FCFA</strong></p>
-        <p class="creator-payment-note">Le paiement Jèko ouvre une étape séparée. La carte ne sera publiée qu’après confirmation sécurisée du paiement.</p>
-        <p class="creator-confirmation" data-confirmation role="status" hidden></p>
-        <section class="creator-payment-status" data-payment-status role="status" aria-live="polite" hidden>
+        <p class="creator-price"><span>Prix de la carte</span><strong>700
+            FCFA</strong></p>
+        <p class="creator-payment-note">Le paiement Jèko ouvre une étape
+          séparée. La carte ne sera publiée qu’après confirmation sécurisée du
+          paiement.</p>
+        <p class="creator-confirmation" data-confirmation role="status"
+          hidden></p>
+        <section class="creator-payment-status" data-payment-status
+          role="status" aria-live="polite" hidden>
           <p data-payment-message></p>
-          <a class="birthday-button" data-open-payment href="#" target="_blank" rel="noopener noreferrer" hidden>Ouvrir le paiement Jèko <span aria-hidden="true">↗</span></a>
+          <a class="birthday-button" data-open-payment href="#" target="_blank"
+            rel="noopener noreferrer" hidden>Ouvrir le paiement Jèko <span
+              aria-hidden="true">↗</span></a>
           <div class="creator-share-details" data-share-details hidden>
             <label for="creator-share-url">Lien de ta carte</label>
             <div>
               <input id="creator-share-url" data-share-url readonly />
-              <button class="creator-secondary-button" type="button" data-copy-share>Copier le lien</button>
+              <button class="creator-secondary-button" type="button"
+                data-copy-share>Copier le lien</button>
             </div>
             <small data-share-message aria-live="polite"></small>
           </div>
-          <button class="creator-text-button" type="button" data-check-order>Vérifier le paiement</button>
-          <button class="creator-secondary-button" type="button" data-new-card hidden>Créer une autre carte</button>
+          <button class="creator-text-button" type="button"
+            data-check-order>Vérifier le paiement</button>
+          <button class="creator-secondary-button" type="button" data-new-card
+            hidden>Créer une autre carte</button>
         </section>
         <div class="creator-step-actions">
-          <button class="creator-secondary-button" type="button" data-previous-step="4">← Revoir l’aperçu</button>
-          <button class="birthday-button" type="button" data-confirm>Enregistrer et passer au paiement</button>
+          <button class="creator-secondary-button" type="button"
+            data-previous-step="4">← Revoir l’aperçu</button>
+          <button class="birthday-button" type="button" data-confirm>Enregistrer
+            et passer au paiement</button>
         </div>
       </section>
     </main>
 
-    <dialog class="creator-preview-dialog" data-preview-dialog aria-labelledby="dialog-preview-title">
+    <dialog class="creator-preview-dialog" data-preview-dialog
+      aria-labelledby="dialog-preview-title">
       <div class="creator-dialog-header">
         <div>
           <p class="creator-step-kicker">La carte prend forme</p>
           <h2 id="dialog-preview-title">Ton message, mis en carte</h2>
         </div>
-        <button class="creator-dialog-close" type="button" data-close-preview aria-label="Fermer l’aperçu">Fermer <span aria-hidden="true">×</span></button>
+        <button class="creator-dialog-close" type="button" data-close-preview
+          aria-label="Fermer l’aperçu">Fermer <span
+            aria-hidden="true">×</span></button>
       </div>
-      <iframe data-preview-frame title="Aperçu en temps réel de la carte destinée au destinataire" loading="eager"></iframe>
+      <iframe data-preview-frame
+        title="Aperçu en temps réel de la carte destinée au destinataire"
+        loading="eager"></iframe>
     </dialog>
 
     <script src="../scripts/supabase-config.js"></script>
